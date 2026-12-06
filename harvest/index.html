@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvest! – Google Play</title>
+<meta name="description" content="Harvest! – Horizone Game Studio. Google Play'den indir.">
+<meta property="og:title" content="Harvest!">
+<meta property="og:description" content="Google Play'den ücretsiz indir.">
+<meta property="og:type" content="website">
+<style>
+  :root { --bg:#fbf8f1; --fg:#2b2a26; --muted:#6b675d; --accent:#3f7d3a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1b1c19; --fg:#ece8dd; --muted:#a8a294; --accent:#8cc77f; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; text-align:center; }
+  main { padding:24px 16px; max-width:420px; }
+  h1 { font-size:32px; margin:0 0 8px; }
+  p { color:var(--muted); margin:0 0 24px; }
+  a.btn { display:inline-block; background:var(--accent); color:#fff; font-weight:700; text-decoration:none;
+          padding:14px 28px; border-radius:12px; font-size:18px; }
+  @media (prefers-color-scheme: dark) { a.btn { color:#1b1c19; } }
+  .hint { font-size:13px; margin-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Harvest!</h1>
+  <p id="msg">Google Play açılıyor…</p>
+  <a class="btn" id="go" href="https://play.google.com/store/apps/details?id=com.horizonegamestudio.harvest">Google Play'de Aç</a>
+  <p class="hint">Açılmazsa sağ üstteki ⋯ menüsünden “Tarayıcıda aç”a dokun.</p>
+</main>
+<script>
+(function () {
+  var PKG = "com.horizonegamestudio.harvest";
+  var WEB = "https://play.google.com/store/apps/details?id=" + PKG;
+  var ua = navigator.userAgent || "";
+  var en = !/^tr/i.test(navigator.language || "");
+  if (en) {
+    document.documentElement.lang = "en";
+    document.getElementById("msg").textContent = "Opening Google Play…";
+    document.getElementById("go").textContent = "Open in Google Play";
+    document.querySelector(".hint").textContent = "If nothing happens, tap ⋯ at the top right and choose “Open in browser”.";
+  }
+  if (/android/i.test(ua)) {
+    // intent:// opens the Play Store app even from Instagram/Facebook in-app browsers.
+    var intent = "intent://details?id=" + PKG +
+      "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
+      encodeURIComponent(WEB) + ";end";
+    document.getElementById("go").href = intent;
+    location.href = intent;
+  } else {
+    location.replace(WEB);
+  }
+})();
+</script>
+</body>
+</html>
